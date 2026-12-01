@@ -1,0 +1,438 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+  body {
+    background-color: #FBFAF4;
+    color: #17201C;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection { background-color: rgba(5, 97, 63, 0.16); color: #0F4A3B; }
+  :focus-visible { outline: 3px solid rgba(5, 97, 63, 0.35); outline-offset: 2px; }
+  button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+}
+
+/* =============================================
+   PATTERNS
+   ============================================= */
+.pattern-batik {
+  background-color: #FBFAF4;
+  background-image: radial-gradient(rgba(5, 97, 63, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.pattern-dots-accent {
+  background-image: radial-gradient(rgba(214, 69, 69, 0.12) 1.5px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(rgba(5, 97, 63, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 97, 63, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(5, 97, 63, 0.03) 10px,
+    rgba(5, 97, 63, 0.03) 11px
+  );
+}
+
+/* =============================================
+   CUSTOM SCROLLBARS
+   ============================================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #E8EEE9;
+}
+::-webkit-scrollbar-thumb {
+  background: #B3CBBF;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #05613F;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+/* Audio wave bars */
+@keyframes wave-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 18px; }
+}
+.animate-wave-1 { animation: wave-bar 0.7s ease-in-out infinite; }
+.animate-wave-2 { animation: wave-bar 0.9s ease-in-out infinite 0.15s; }
+.animate-wave-3 { animation: wave-bar 0.6s ease-in-out infinite 0.3s; }
+.animate-wave-4 { animation: wave-bar 0.8s ease-in-out infinite 0.1s; }
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
+
+/* Slide up */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slideUp { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slideUp-delay-1 { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; opacity: 0; }
+.animate-slideUp-delay-2 { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; }
+.animate-slideUp-delay-3 { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; }
+
+/* Scale in */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scaleIn { animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Float gentle */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(-4px) rotate(-0.5deg); }
+}
+.animate-float { animation: floatGentle 6s ease-in-out infinite; }
+.animate-float-slow { animation: floatGentle 9s ease-in-out infinite 2s; }
+.animate-float-xslow { animation: floatGentle 12s ease-in-out infinite 1s; }
+
+/* Shimmer / skeleton */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #E4ECE7 25%, #EEF3F0 50%, #E4ECE7 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Gradient text shimmer */
+@keyframes textShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient-text {
+  background: linear-gradient(135deg, #05613F, #D64545, #E0A93A, #05613F);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 5s ease infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(5, 97, 63, 0.15); }
+  50% { box-shadow: 0 0 0 10px rgba(5, 97, 63, 0); }
+}
+.animate-pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+
+/* Bounce short */
+@keyframes bounceShort {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.animate-bounce-short { animation: bounceShort 2s ease-in-out infinite; }
+
+/* Spin slow */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spinSlow 20s linear infinite; }
+
+/* Scroll indicator arrow */
+@keyframes scrollDown {
+  0% { opacity: 0; transform: translateY(-6px); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(6px); }
+}
+.animate-scroll-down { animation: scrollDown 1.6s ease-in-out infinite; }
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+/* Gradient backgrounds */
+.bg-gradient-cultural {
+  background: linear-gradient(135deg, #05613F 0%, #143D34 50%, #05613F 100%);
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(135deg, #FBFAF4 0%, #EAF1ED 50%, #F4F7F3 100%);
+}
+
+.bg-gradient-gold {
+  background: linear-gradient(135deg, #E0A93A, #E0BC72, #E0A93A);
+}
+
+/* Gradient text */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #05613F 0%, #0A7A55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #D64545, #E0A93A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(245, 247, 243, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.glass-dark {
+  background: rgba(5, 97, 63, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Hover lift card */
+.card-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  box-shadow: 0 14px 32px -12px rgba(20, 60, 45, 0.25);
+}
+
+/* Border gradient */
+.border-gradient {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(5, 97, 63, 0.3), rgba(197, 160, 89, 0.3));
+  z-index: -1;
+}
+
+/* Decorative line */
+.deco-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.deco-line::before,
+.deco-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(5, 97, 63, 0.15), transparent);
+}
+
+/* Quiz option states */
+.quiz-option {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+.quiz-option:hover:not(:disabled) {
+  transform: scale(1.015);
+}
+.quiz-option.correct {
+  animation: correctPulse 0.4s ease-out;
+}
+.quiz-option.wrong {
+  animation: wrongShake 0.4s ease-out;
+}
+
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Progress bar fill */
+.progress-fill {
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Category card color variants */
+.cat-green  { --cat-color: #05613F; --cat-bg: #E8F0E8; --cat-border: #C5DDD1; }
+.cat-orange { --cat-color: #D64545; --cat-bg: #FBE6E6; --cat-border: #F0C4C4; }
+.cat-gold   { --cat-color: #A77927; --cat-bg: #F5EDDC; --cat-border: #E5D5B0; }
+.cat-blue   { --cat-color: #3A6B7E; --cat-bg: #E2EDF3; --cat-border: #BACED8; }
+.cat-purple { --cat-color: #6B4E7D; --cat-bg: #EEE6F3; --cat-border: #D5C2E0; }
+.cat-rose   { --cat-color: #9B4B6B; --cat-bg: #F5E5EE; --cat-border: #E0C0D0; }
+
+.cat-card {
+  border-color: var(--cat-border);
+}
+.cat-card:hover {
+  background: var(--cat-color);
+  border-color: var(--cat-color);
+}
+.cat-card:hover .cat-icon-bg {
+  background: rgba(255,255,255,0.15);
+}
+.cat-card:hover .cat-icon {
+  color: white;
+}
+.cat-icon-bg {
+  background: var(--cat-bg);
+}
+.cat-icon {
+  color: var(--cat-color);
+}
+
+/* Hover to white text on dark bg */
+.cat-card:hover .cat-name,
+.cat-card:hover .cat-desc,
+.cat-card:hover .cat-count,
+.cat-card:hover .cat-arrow {
+  color: rgba(255,255,255,0.9) !important;
+}
+.cat-card:hover .cat-divider {
+  border-color: rgba(255,255,255,0.1) !important;
+}
+
+/* =============================================
+   GERAK BERAGAM — tiap jenis elemen punya karakter sendiri
+   ============================================= */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes revealLeft {
+  from { opacity: 0; transform: translateX(-36px) rotate(-1.2deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes revealRight {
+  from { opacity: 0; transform: translateX(36px) rotate(1.2deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.6); }
+  60%  { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes feedbackIn {
+  0%   { opacity: 0; transform: translateY(12px) scale(0.94); }
+  65%  { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50%      { transform: rotate(1.2deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(-10px); }
+  50%      { transform: translateX(14px); }
+}
+
+.anim-reveal-up    { animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-reveal-left  { animation: revealLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-reveal-right { animation: revealRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-pop-in       { animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-drop-in      { animation: dropIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-feedback     { animation: feedbackIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-toast        { animation: toastIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Anak-anak grid muncul berurutan (stagger) */
+.stagger > *     { animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stagger-pop > * { animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.stagger > *:nth-child(1), .stagger-pop > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2), .stagger-pop > *:nth-child(2) { animation-delay: 0.13s; }
+.stagger > *:nth-child(3), .stagger-pop > *:nth-child(3) { animation-delay: 0.21s; }
+.stagger > *:nth-child(4), .stagger-pop > *:nth-child(4) { animation-delay: 0.29s; }
+.stagger > *:nth-child(5), .stagger-pop > *:nth-child(5) { animation-delay: 0.37s; }
+.stagger > *:nth-child(6), .stagger-pop > *:nth-child(6) { animation-delay: 0.45s; }
+.stagger > *:nth-child(7), .stagger-pop > *:nth-child(7) { animation-delay: 0.53s; }
+.stagger > *:nth-child(8), .stagger-pop > *:nth-child(8) { animation-delay: 0.61s; }
+
+/* Ilustrasi hero: pohon bergoyang, awan melayang dengan ritme berbeda */
+.tree-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.cloud-drift      { animation: drift 14s ease-in-out infinite; }
+.cloud-drift-slow { animation: drift 22s ease-in-out infinite reverse; }
+
+/* Gambar hero PNG: napas pelan (zoom & geser sangat halus) */
+@keyframes heroBreathe {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  50%      { transform: scale(1.03) translate(-6px, -4px); }
+}
+.hero-art { transform-origin: 60% 70%; animation: heroBreathe 18s ease-in-out infinite; }
+
+/* 3D ringan dengan CSS: kartu miring mengikuti kursor, peta sedikit miring, ikon mengambang */
+.tilt-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card:hover { box-shadow: 0 24px 48px -20px rgba(15, 74, 58, 0.35); }
+.map-plane { transform: rotateX(16deg); transform-style: preserve-3d; }
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) translateZ(0); }
+  50%      { transform: translateY(-8px) translateZ(20px); }
+}
+.anim-float { animation: float3d 6s ease-in-out infinite; }
+
+/* Hormati preferensi pengguna yang meminimalkan animasi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+@media (max-width: 640px) {
+  main { overflow-x: clip; }
+}
+
+/* Latar gradien ditulis sebagai CSS biasa (di luar @layer) agar selalu ikut terbit.
+   background-color memastikan tombol tetap hijau walau gradien tidak termuat. */
+.bg-gradient-btn { background-color: #05613F; background-image: linear-gradient(180deg, #08704A 0%, #05563A 100%); }
+.bg-gradient-banner { background-color: #E8F1EB; background-image: linear-gradient(120deg, #F3F7F0 0%, #E3EFE7 55%, #D3E6DB 100%); }
+.bg-gradient-hero { background-color: #F3F6EC; background-image: linear-gradient(170deg, #FCF8EE 0%, #F0F5EA 55%, #E1EEE5 100%); }
+.bg-gradient-warm { background-color: #F5F6EF; background-image: linear-gradient(180deg, #FBFAF4 0%, #EEF5F0 100%); }

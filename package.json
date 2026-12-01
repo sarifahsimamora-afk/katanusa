@@ -1,0 +1,26 @@
+{
+  "name": "katanusa",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "KataNusa - Kamus Digital Bahasa Daerah Indonesia (Fokus: Bahasa Lampung)",
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"green,blue\" \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "seed": "cd server && npm run seed",
+    "build": "cd client && npm run build",
+    "test:api": "node test-api.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "keywords": [
+    "kamus-digital",
+    "bahasa-daerah",
+    "bahasa-lampung",
+    "pelestarian-budaya",
+    "indonesia"
+  ],
+  "author": "KataNusa Team",
+  "license": "MIT"
+}

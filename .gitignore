@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+server/.env
+server/data/*.sqlite*
+server/data/.jwt_secret
+server/uploads/audio/*
+!server/uploads/audio/.gitkeep
