@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://loan-metallic-mag-bra.trycloudflare.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://loan-metallic-mag-bra.trycloudflare.com/uploads/:path*" }
+  ]
+}
